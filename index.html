@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAz 4.29oz - Flagship Power, Stripped of Gravity</title>
+  <meta name="description" content="Introducing MAz 4.29oz: a 121.6g, 5.4mm titanium flagship smartphone engineered around minimal mass and uncompromising performance.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Ambient drifting starfield canvas (respects prefers-reduced-motion and Pause Motion) -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="ambient-nebula" aria-hidden="true">
+    <div class="nebula-orb nebula-orb-1"></div>
+    <div class="nebula-orb nebula-orb-2"></div>
+  </div>
+
+  <!-- Floating Frosted-Glass Pill Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-pill">
+      <a href="#hero" class="brand-link" aria-label="MAz 4.29oz Home">
+        <svg class="brand-emblem" viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
+          <circle cx="20" cy="20" r="11" stroke="#9780FF" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="4 3"/>
+          <path d="M12.5 25.5V14.5L20 21.5L27.5 14.5V25.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">MAz</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link" data-hover-text="Overview">Overview</a>
+        <a href="#specs" class="nav-link" data-hover-text="Specs">Specs</a>
+        <a href="#tech" class="nav-link" data-hover-text="Tech Stack">Tech Stack</a>
+        <a href="#about" class="nav-link" data-hover-text="About">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#preorder" class="nav-cta">Pre-Order</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#overview" class="mobile-nav-link">Overview</a>
+      <a href="#specs" class="mobile-nav-link">Specs</a>
+      <a href="#tech" class="mobile-nav-link">Tech Stack</a>
+      <a href="#about" class="mobile-nav-link">About MAz</a>
+      <a href="#preorder" class="mobile-nav-link mobile-nav-cta">Reserve Demo</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero / Landing Section -->
+    <section id="hero" class="hero">
+      <div class="hero-aura" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <div class="hero-text-glow" aria-hidden="true"></div>
+          <div class="eyebrow-group hero-anim" style="--delay: 0.05s;">
+            <span class="eyebrow-pill">DEBUT FLAGSHIP · SERIES 01</span>
+            <span class="eyebrow-pill eyebrow-accent mono" data-oz="4.29 oz / 5.4 mm" data-g="121.6 g / 5.4 mm">4.29 oz / 5.4 mm</span>
+          </div>
+
+          <h1 class="hero-title hero-anim" style="--delay: 0.14s;">
+            MAz <span class="hero-model" data-oz="4.29oz" data-g="121.6g">4.29oz</span>
+          </h1>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-ring hero-ring-outer" aria-hidden="true"></div>
+          <div class="hero-ring hero-ring-inner" aria-hidden="true"></div>
+
+          <div
+            class="phone-3d-stage hero-device-enter"
+            id="phone-3d-stage"
+            tabindex="0"
+            role="region"
+            aria-label="Interactive 3D MAz 4.29oz smartphone. Drag with mouse or touch, or use arrow keys to rotate 360 degrees."
+          >
+            <div class="phone-3d-rig" id="phone-3d-rig">
+              <div class="phone-3d-body" id="phone-3d-body" data-finish="obsidian">
+                <!-- Extruded rounded Grade-5 titanium chassis slices populated by JS -->
+                <div class="phone-chassis-slices" id="phone-chassis-slices" aria-hidden="true"></div>
+
+                <!-- Machined Side Rail Details -->
+                <div class="edge-rail edge-rail-right" aria-hidden="true">
+                  <span class="edge-band edge-band-top"></span>
+                  <span class="edge-btn edge-btn-power"></span>
+                  <span class="edge-band edge-band-bot"></span>
+                </div>
+                <div class="edge-rail edge-rail-left" aria-hidden="true">
+                  <span class="edge-band edge-band-top"></span>
+                  <span class="edge-btn edge-btn-vol-up"></span>
+                  <span class="edge-btn edge-btn-vol-down"></span>
+                  <span class="edge-band edge-band-bot"></span>
+                </div>
+                <div class="edge-bottom-port" aria-hidden="true">
+                  <span class="speaker-holes"></span>
+                  <span class="edge-usbc"></span>
+                  <span class="speaker-holes"></span>
+                </div>
+
+                <!-- Back Plate (Initial Hero View) -->
+                <div class="phone-face phone-face-back">
+                  <div class="phone-glare" aria-hidden="true"></div>
+
+                  <div class="camera-array" aria-hidden="true">
+                    <div class="cam-lens cam-lens-main">
+                      <span class="cam-ring cam-ring-1"></span>
+                      <span class="cam-ring cam-ring-2"></span>
+                      <span class="cam-glass">
+                        <span class="cam-optic"></span>
+                        <span class="cam-glint"></span>
+                      </span>
+                    </div>
+                    <div class="cam-lens cam-lens-tele">
+                      <span class="cam-ring cam-ring-1"></span>
+                      <span class="cam-ring cam-ring-2"></span>
+                      <span class="cam-glass">
+                        <span class="cam-optic"></span>
+                        <span class="cam-glint"></span>
+                      </span>
+                    </div>
+                    <span class="cam-flash"></span>
+                  </div>
+
+                  <div class="back-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 24" width="32" height="19" fill="none">
+                      <path d="M5 19V5L20 15L35 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="mono">4.29oz</span>
+                  </div>
+                </div>
+
+                <!-- Front Face (6.3" LTPO Micro-OLED Live Screen) -->
+                <div class="phone-face phone-face-front">
+                  <div class="oled-bezel">
+                    <div class="oled-screen">
+                      <div class="oled-aura" aria-hidden="true"></div>
+                      <div class="oled-island" aria-hidden="true">
+                        <span class="oled-cam-dot"></span>
+                      </div>
+
+                      <div class="oled-status mono">
+                        <span>MAzOS 1.0</span>
+                        <span>5G · 100%</span>
+                      </div>
+
+                      <div class="oled-clock-wrap">
+                        <div class="oled-date" id="oled-date">Sun, Dec 13</div>
+                        <div class="oled-clock" id="oled-time">16:09</div>
+                        <span class="oled-pill mono" data-oz="4.29 oz · 5.4 mm" data-g="121.6 g · 5.4 mm">4.29 oz · 5.4 mm</span>
+                      </div>
+
+                      <div class="oled-widgets">
+                        <div class="oled-widget">
+                          <span class="mono">120Hz</span>
+                          <small>LTPO</small>
+                        </div>
+                        <div class="oled-widget">
+                          <span class="mono">3nm</span>
+                          <small>MAz M1</small>
+                        </div>
+                      </div>
+
+                      <div class="oled-home-bar" aria-hidden="true"></div>
+                      <div class="phone-glare phone-glare-front" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-tagline hero-anim" style="--delay: 0.24s;">Flagship power, stripped of gravity.</p>
+
+          <div class="phone-controls hero-anim" style="--delay: 0.44s;" role="group" aria-label="3D device view controls">
+            <span class="drag-hint mono">360° Drag / Swipe</span>
+            <div class="view-btn-group">
+              <button type="button" class="view-btn is-active" data-view="back">Back</button>
+              <button type="button" class="view-btn" data-view="edge">5.4mm Edge</button>
+              <button type="button" class="view-btn" data-view="front">Front</button>
+              <button type="button" class="view-btn" id="auto-spin-btn" aria-pressed="false">Auto-Spin</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom hero-anim" style="--delay: 0.36s;">
+          <a href="#overview" class="scroll-cue">
+            <span class="scroll-dot" aria-hidden="true"></span>
+            <span>Scroll to weigh the difference</span>
+          </a>
+
+          <aside class="hero-launch-card" aria-label="Batch 01 quick reservation">
+            <div class="launch-card-copy">
+              <span class="launch-card-eyebrow">Batch 01 Demo</span>
+              <p class="launch-card-meta">5.4 mm Grade-5 Titanium · <span data-oz="4.29 oz" data-g="121.6 g">4.29 oz</span></p>
+            </div>
+            <a href="#preorder" class="btn-primary">
+              <span class="btn-label">Reserve Demo</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scroll-Driven Mass Interlude & Kinetic Statement -->
+    <section id="overview" class="mass-interlude">
+      <div class="container interlude-inner">
+        <div class="orbit-stage" aria-hidden="true">
+          <svg class="orbit-emblem" viewBox="0 0 280 280" width="220" height="220" fill="none">
+            <circle class="orbit-ring ring-1" cx="140" cy="140" r="118" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <circle class="orbit-ring ring-2" cx="140" cy="140" r="92" stroke="#9780FF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 6"/>
+            <circle class="orbit-ring ring-3" cx="140" cy="140" r="66" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <circle class="orbit-ring ring-4" cx="140" cy="140" r="40" stroke="#9780FF" stroke-opacity="0.7" stroke-width="1.5"/>
+            <circle cx="140" cy="140" r="5" fill="#9780FF"/>
+          </svg>
+        </div>
+
+        <h2 class="kinetic-statement anim-reveal" data-anim="blur">
+          We removed every unnecessary gram, leaving only
+          <span class="inline-pill mono" style="--delay: 0.12s;" data-oz="4.29 oz" data-g="121.6 g">4.29 oz</span>
+          of <em>effortless</em> speed,
+          <span class="inline-pill mono" style="--delay: 0.24s;">5.4 mm</span>
+          <em>precision</em> optics, and zero dead weight.
+        </h2>
+
+        <p class="interlude-lead anim-reveal" data-anim="up" style="--delay: 0.14s;">
+          Most flagship phones gained nearly 40% in weight over the past decade.
+          MAz engineered a new physical baseline, where aerospace carbon-titanium architecture
+          and high-density silicon-carbon power meet in a chassis you barely feel in hand.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Specifications Section -->
+    <section id="specs" class="specs-section">
+      <div class="container">
+        <div class="section-header-row anim-reveal" data-anim="up">
+          <div>
+            <p class="section-eyebrow">01 / SPECIFICATIONS</p>
+            <h2 class="section-title">Lighter than air. Built like <em>titanium</em>.</h2>
+          </div>
+
+          <div class="unit-switcher" role="group" aria-label="Mass display unit">
+            <button type="button" class="unit-btn is-active" data-unit="oz" aria-pressed="true">oz (Imperial)</button>
+            <button type="button" class="unit-btn" data-unit="g" aria-pressed="false">g (Metric)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Mass Comparator -->
+        <div class="comparator-card anim-reveal" data-anim="up" id="mass-comparator">
+          <div class="comparator-header">
+            <div>
+              <h3 class="comparator-title">Flagship Mass Benchmark</h3>
+              <p class="comparator-sub">Measured dry chassis weight with full-day silicon-carbon battery</p>
+            </div>
+            <span class="delta-badge mono">-38% lighter than flagship average</span>
+          </div>
+
+          <div class="comparator-bars" role="list">
+            <div class="bar-row is-maz" role="listitem">
+              <div class="bar-meta">
+                <span class="bar-name">MAz 4.29oz</span>
+                <span class="bar-value mono" data-oz="4.29 oz" data-g="121.6 g">4.29 oz</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--bar-pct: 55%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row" role="listitem">
+              <div class="bar-meta">
+                <span class="bar-name">Compact Flagship</span>
+                <span class="bar-value mono" data-oz="5.89 oz" data-g="167.0 g">5.89 oz</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--bar-pct: 75%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row" role="listitem">
+              <div class="bar-meta">
+                <span class="bar-name">Standard Flagship</span>
+                <span class="bar-value mono" data-oz="6.84 oz" data-g="194.0 g">6.84 oz</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--bar-pct: 87%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row" role="listitem">
+              <div class="bar-meta">
+                <span class="bar-name">Avg. Pro Flagship</span>
+                <span class="bar-value mono" data-oz="7.79 oz" data-g="221.0 g">7.79 oz</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--bar-pct: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column 1px Hairline Bento Grid -->
+        <div class="bento-grid" aria-label="Core hardware specifications">
+          <!-- Column 1 -->
+          <article class="bento-cell bento-tall anim-reveal" data-anim="up" style="--delay: 0.04s;">
+            <div class="bento-visual">
+              <svg class="bento-svg wave-svg" viewBox="0 0 280 120" fill="none" aria-hidden="true">
+                <path class="wave-line-muted" d="M10 60 C55 20, 95 100, 140 60 C185 20, 225 100, 270 60" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+                <path class="wave-line-accent" d="M10 60 C55 15, 95 105, 140 60 C185 15, 225 105, 270 60" stroke="#9780FF" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="140" cy="60" r="4" fill="#FFFFFF"/>
+              </svg>
+              <span class="bento-pill mono">1-120Hz LTPO</span>
+            </div>
+            <div class="bento-copy">
+              <p class="bento-kicker">DISPLAY</p>
+              <h3>6.3&quot; Micro-OLED</h3>
+              <p>2800 nits peak outdoor brightness, 0.9mm uniform micro-bezels, and adaptive 1Hz always-on telemetry.</p>
+            </div>
+          </article>
+
+          <!-- Column 2 -->
+          <article class="bento-cell bento-tall bento-reverse anim-reveal" data-anim="up" style="--delay: 0.14s;">
+            <div class="bento-copy">
+              <p class="bento-kicker">ENERGY DENSITY</p>
+              <h3>4,650 mAh Silicon-Carbon</h3>
+              <p>+40% energy density per gram compared to graphite anodes, delivering 36 hours of mixed use with 65W wired and 30W magnetic wireless charge.</p>
+            </div>
+            <div class="bento-visual">
+              <svg class="bento-svg pulse-svg" viewBox="0 0 200 140" fill="none" aria-hidden="true">
+                <circle class="pulse-ring pulse-1" cx="100" cy="70" r="56" stroke="#9780FF" stroke-opacity="0.22" stroke-width="1"/>
+                <circle class="pulse-ring pulse-2" cx="100" cy="70" r="40" stroke="#9780FF" stroke-opacity="0.48" stroke-width="1.25"/>
+                <circle cx="100" cy="70" r="24" fill="rgba(151,128,255,0.14)" stroke="#9780FF" stroke-width="1.5"/>
+                <path d="M103 58L94 72H101L97 82L106 68H99L103 58Z" fill="#FFFFFF"/>
+              </svg>
+              <span class="bento-pill mono">+40% Wh / g</span>
+            </div>
+          </article>
+
+          <!-- Column 3 (Stacked 2 Rows) -->
+          <div class="bento-col-split">
+            <article class="bento-cell bento-row anim-reveal" data-anim="right" style="--delay: 0.18s;">
+              <div class="bento-row-visual">
+                <svg class="bento-svg aperture-svg" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <circle cx="48" cy="48" r="38" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <circle cx="48" cy="48" r="27" stroke="#9780FF" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="10 6"/>
+                  <circle cx="48" cy="48" r="14" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="48" cy="48" r="4" fill="#9780FF"/>
+                </svg>
+              </div>
+              <div class="bento-copy">
+                <p class="bento-kicker">MICRO-OPTICS</p>
+                <h3>50MP Dual Periscope</h3>
+                <p>Folded 3.5× telephoto prism + f/1.6 OIS main sensor with zero bulky camera plateau.</p>
+              </div>
+            </article>
+
+            <article class="bento-cell bento-row bento-row-profile anim-reveal" data-anim="right" style="--delay: 0.26s;">
+              <div class="bento-row-media">
+                <img
+                  src="assets/maz-profile-thin.png"
+                  alt="Side macro profile showing 5.4mm brushed titanium rail of MAz 4.29oz"
+                  width="1077"
+                  height="112"
+                  loading="lazy"
+                >
+              </div>
+              <div class="bento-copy">
+                <p class="bento-kicker">DIMENSIONS</p>
+                <h3>5.4 mm Titanium</h3>
+                <p>146.8 × 68.2 × 5.4 mm · IP68 sealed · FeatherGlass™ Ceramic shield.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tabbed Full Specification Matrix -->
+        <div class="spec-tabs-wrap anim-reveal" data-anim="up">
+          <div class="spec-tablist" role="tablist" aria-label="Detailed specification categories">
+            <button type="button" class="spec-tab is-active" role="tab" id="tab-hardware" aria-selected="true" aria-controls="panel-hardware">Hardware</button>
+            <button type="button" class="spec-tab" role="tab" id="tab-display" aria-selected="false" aria-controls="panel-display" tabindex="-1">Display &amp; Camera</button>
+            <button type="button" class="spec-tab" role="tab" id="tab-power" aria-selected="false" aria-controls="panel-power" tabindex="-1">Power &amp; Connectivity</button>
+          </div>
+
+          <div class="spec-panels">
+            <div class="spec-panel" role="tabpanel" id="panel-hardware" aria-labelledby="tab-hardware">
+              <dl class="spec-list">
+                <div class="spec-item"><dt>Device Model</dt><dd>MAz 4.29oz (Series 01)</dd></div>
+                <div class="spec-item"><dt>Total Mass</dt><dd class="mono" data-oz="4.29 oz (Tolerance ±0.03 oz)" data-g="121.6 g (Tolerance ±0.8 g)">4.29 oz (Tolerance ±0.03 oz)</dd></div>
+                <div class="spec-item"><dt>Dimensions</dt><dd class="mono">146.8 × 68.2 × 5.4 mm</dd></div>
+                <div class="spec-item"><dt>Chassis Material</dt><dd>Micro-milled Grade-5 Titanium + Carbon Core</dd></div>
+                <div class="spec-item"><dt>Processor</dt><dd>MAz M1 (3nm GAA · 10-Core CPU · 45 TOPS NPU)</dd></div>
+                <div class="spec-item"><dt>Memory &amp; Storage</dt><dd>16GB LPDDR5X · 256GB / 512GB / 1TB UFS 4.0</dd></div>
+              </dl>
+            </div>
+
+            <div class="spec-panel" role="tabpanel" id="panel-display" aria-labelledby="tab-display" hidden>
+              <dl class="spec-list">
+                <div class="spec-item"><dt>Display Panel</dt><dd>6.3&quot; LTPO Micro-OLED (2640 × 1200 · 460 ppi)</dd></div>
+                <div class="spec-item"><dt>Refresh Rate</dt><dd>1-120Hz Adaptive · 2160Hz PWM Dimming</dd></div>
+                <div class="spec-item"><dt>Peak Luminance</dt><dd>2,800 nits HDR / 1,600 nits HBM</dd></div>
+                <div class="spec-item"><dt>Main Camera</dt><dd>50MP 1/1.4&quot; f/1.6 · Dual-Axis Sensor-Shift OIS</dd></div>
+                <div class="spec-item"><dt>Telephoto</dt><dd>50MP 3.5× Slim Folded Periscope · Macro Focus</dd></div>
+                <div class="spec-item"><dt>Video Capture</dt><dd>4K 120fps 10-bit Log · Zero-Crop Stabilization</dd></div>
+              </dl>
+            </div>
+
+            <div class="spec-panel" role="tabpanel" id="panel-power" aria-labelledby="tab-power" hidden>
+              <dl class="spec-list">
+                <div class="spec-item"><dt>Battery Chemistry</dt><dd>4,650 mAh High-Density Silicon-Carbon</dd></div>
+                <div class="spec-item"><dt>Charging</dt><dd>65W USB-C PD (50% in 16 min) · 30W Magnetic</dd></div>
+                <div class="spec-item"><dt>Thermal System</dt><dd>0.35mm Graphene Vapor Chamber (14W Sustained)</dd></div>
+                <div class="spec-item"><dt>Wireless</dt><dd>Wi-Fi 7 · Dual 5G mmWave/Sub-6 · Bluetooth 5.4</dd></div>
+                <div class="spec-item"><dt>Ingress Rating</dt><dd>IP68 Water &amp; Dust Resistance (1.5m / 30 min)</dd></div>
+                <div class="spec-item"><dt>Operating System</dt><dd>MAzOS 1.0 (1.8GB Core · 7 Years Updates)</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tech Stack Section (Sticky-Stacked Iridescent Cards) -->
+    <section id="tech" class="tech-section">
+      <div class="container">
+        <div class="section-header-centered anim-reveal" data-anim="blur">
+          <p class="section-eyebrow">02 / TECH STACK</p>
+          <h2 class="section-title">The architecture of <em>minimal mass</em>.</h2>
+          <p class="section-sub">Three proprietary engineering layers working in concert to eliminate bulk without sacrificing flagship headroom.</p>
+        </div>
+
+        <div class="stack-track">
+          <!-- Stack Card 1 -->
+          <article class="stack-slot stack-slot-1 anim-reveal" data-anim="scale">
+            <div class="iridescent-border">
+              <div class="stack-card">
+                <div class="stack-copy">
+                  <span class="stack-tag mono">LAYER 01 · MATERIAL STACK</span>
+                  <h3>Hollow-Core Aerospace Frame</h3>
+                  <p>
+                    Solid steel and thick aluminum waste tens of grams. We precision-mill a hollow-core
+                    Grade-5 titanium exoskeleton bonded directly to a unidirectional carbon-weave midplate, cutting
+                    <strong>34 g</strong> of structural weight while boosting torsional rigidity by <strong>+28%</strong>.
+                  </p>
+                  <ul class="stack-metrics mono">
+                    <li><span data-count-to="-34" data-count-suffix=" g">-34 g</span> Structural Mass</li>
+                    <li><span data-count-to="28" data-count-prefix="+" data-count-suffix="%">+28%</span> Torsional Rigidity</li>
+                  </ul>
+                </div>
+                <div class="stack-visual">
+                  <div class="stack-aura" aria-hidden="true"></div>
+                  <img
+                    src="assets/maz-profile-thin.png"
+                    alt="Hollow-core Grade-5 titanium side frame of MAz 4.29oz"
+                    width="1077"
+                    height="112"
+                    loading="lazy"
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stack Card 2 -->
+          <article class="stack-slot stack-slot-2 anim-reveal" data-anim="scale">
+            <div class="iridescent-border">
+              <div class="stack-card">
+                <div class="stack-copy">
+                  <span class="stack-tag mono">LAYER 02 · SILICON &amp; THERMAL</span>
+                  <h3>MAz M1 (3nm) + Graphene Vapor</h3>
+                  <p>
+                    Custom 3nm Gate-All-Around silicon integrates a 10-core CPU, 12-core ray-traced GPU,
+                    and 45 TOPS NPU on a single compact die. Heat spreads across a 0.35 mm graphene vapor sheet,
+                    replacing heavy copper pipes while sustaining 14W peak output.
+                  </p>
+                  <ul class="stack-metrics mono">
+                    <li><span>3 nm</span> GAA Node</li>
+                    <li><span>0.35 mm</span> Vapor Sheet</li>
+                  </ul>
+                </div>
+                <div class="stack-visual">
+                  <div class="stack-aura" aria-hidden="true"></div>
+                  <img
+                    src="assets/maz-internal-core.png"
+                    alt="Exploded internal layers showing sapphire glass, carbon chassis, MAz M1 silicon board, and graphene cooling sheet"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stack Card 3 -->
+          <article class="stack-slot stack-slot-3 anim-reveal" data-anim="scale">
+            <div class="iridescent-border">
+              <div class="stack-card">
+                <div class="stack-copy">
+                  <span class="stack-tag mono">LAYER 03 · SOFTWARE STACK</span>
+                  <h3>MAzOS 1.0 Micro-Kernel</h3>
+                  <p>
+                    Heavy software wastes battery and forces heavier cells. MAzOS 1.0 runs a lean
+                    1.8 GB system image with a deterministic 120Hz compositor, private on-device AI summarization,
+                    zero pre-installed bloatware, and 7 years of guaranteed OS upgrades.
+                  </p>
+                  <ul class="stack-metrics mono">
+                    <li><span>1.8 GB</span> OS Footprint</li>
+                    <li><span>4.2 ms</span> Touch Latency</li>
+                  </ul>
+                </div>
+                <div class="stack-visual stack-telemetry">
+                  <div class="os-card" aria-label="MAzOS 1.0 live system telemetry preview">
+                    <div class="os-card-head">
+                      <span class="mono">MAzOS 1.0 · KERNEL TELEMETRY</span>
+                      <span class="os-status"><span class="os-dot" aria-hidden="true"></span>ACTIVE</span>
+                    </div>
+                    <div class="os-metrics-grid">
+                      <div class="os-stat">
+                        <span class="os-stat-val mono" data-count-to="1.8" data-count-decimals="1" data-count-suffix=" GB">1.8 GB</span>
+                        <span class="os-stat-lbl">System Footprint</span>
+                      </div>
+                      <div class="os-stat">
+                        <span class="os-stat-val mono" data-count-to="4.2" data-count-decimals="1" data-count-suffix=" ms">4.2 ms</span>
+                        <span class="os-stat-lbl">Frame Response</span>
+                      </div>
+                      <div class="os-stat">
+                        <span class="os-stat-val mono">0</span>
+                        <span class="os-stat-lbl">Bloatware Services</span>
+                      </div>
+                      <div class="os-stat">
+                        <span class="os-stat-val mono">7 Yrs</span>
+                        <span class="os-stat-lbl">Security Support</span>
+                      </div>
+                    </div>
+                    <div class="os-bar-track" aria-hidden="true">
+                      <div class="os-bar-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. About MAz Section (Sticky Editorial Typography + Staggered Cards) -->
+    <section id="about" class="about-section">
+      <div class="container about-layout">
+        <div class="about-sticky-wrap">
+          <p class="section-eyebrow">03 / ABOUT MAz</p>
+          <h2 class="about-mega" aria-label="Mass, Reimagined">
+            Mass,<br><em>Reimagined</em>
+          </h2>
+        </div>
+
+        <div class="about-cards-flow">
+          <article class="about-card about-card-left anim-reveal" data-anim="left">
+            <span class="about-index mono">01 · MASS → MAz</span>
+            <h3>Why we obsess over every gram</h3>
+            <p>
+              Our name comes straight from physics: <strong>Mass → MAz</strong>. Founded in 2024 by
+              industrial designers and low-power silicon architects, MAz began with a simple frustration: every
+              modern flagship felt like carrying a brick. We set out to prove capability and lightness are not opposites.
+            </p>
+          </article>
+
+          <article class="about-card about-card-metric anim-reveal" data-anim="scale">
+            <div class="metric-big mono" data-count-to="-38" data-count-suffix="%">-38%</div>
+            <div class="metric-caption">Average Flagship Weight Reduction</div>
+            <span class="metric-pill mono">100% Recycled Grade-5 Titanium</span>
+          </article>
+
+          <article class="about-card about-card-right anim-reveal" data-anim="right">
+            <span class="about-index mono">02 · DESIGN ETHOS</span>
+            <h3>Built to disappear in your pocket</h3>
+            <p>
+              At <span class="mono" data-oz="4.29 oz" data-g="121.6 g">4.29 oz</span> and 5.4 mm, MAz 4.29oz restores
+              effortless one-handed comfort without shrinking your screen or battery. Balanced center-of-gravity
+              distribution means zero wrist fatigue during long calls, shooting sessions, or reading.
+            </p>
+          </article>
+
+          <article class="about-card about-card-left anim-reveal" data-anim="left">
+            <span class="about-index mono">03 · LONGEVITY</span>
+            <h3>Modular, sustainable, built to last</h3>
+            <p>
+              Featherweight should never mean disposable. Every MAz 4.29oz uses 100% recycled titanium rails,
+              100% recycled cobalt in its silicon-carbon cell, and a tool-accessible rear seal for
+              10-minute battery replacement.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Organic Contour Wave Interlude -->
+      <div class="wave-interlude" aria-hidden="true">
+        <svg class="contour-svg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none">
+          <path d="M0 140 C260 40, 480 210, 740 110 C1000 10, 1210 190, 1440 85" stroke="url(#maz-wave-grad)" stroke-width="1.5"/>
+          <path d="M0 165 C290 75, 510 225, 760 135 C1010 45, 1230 205, 1440 110" stroke="url(#maz-wave-grad)" stroke-opacity="0.45" stroke-width="1"/>
+          <path d="M0 115 C240 20, 460 185, 720 85 C980 -15, 1200 165, 1440 60" stroke="url(#maz-wave-grad)" stroke-opacity="0.25" stroke-width="1"/>
+          <defs>
+            <linearGradient id="maz-wave-grad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1E1B5E" stop-opacity="0"/>
+              <stop offset="0.35" stop-color="#7322F2"/>
+              <stop offset="0.65" stop-color="#C49BFF"/>
+              <stop offset="1" stop-color="#1E1B5E" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <p class="wave-motto">MAz. Less mass. More life.</p>
+      </div>
+    </section>
+
+    <!-- 6. Demo Pre-Order Studio -->
+    <section id="preorder" class="preorder-section">
+      <div class="container">
+        <div class="preorder-shell anim-reveal" data-anim="up" data-finish="obsidian">
+          <div class="preorder-aura" aria-hidden="true"></div>
+
+          <div class="preorder-grid">
+            <!-- Left: Live Configurator -->
+            <div class="config-column">
+              <p class="section-eyebrow">04 / DEMO PRE-ORDER</p>
+              <h2 class="section-title">Reserve your <em>MAz 4.29oz</em>.</h2>
+              <p class="config-intro">
+                Configure your Batch 01 launch unit below. This is a competition demo reservation; no card details or real payment are collected.
+              </p>
+
+              <fieldset class="config-group">
+                <legend>Titanium Finish</legend>
+                <div class="swatch-grid">
+                  <label class="swatch-option">
+                    <input type="radio" name="finish" value="Obsidian Void" data-theme="obsidian" checked>
+                    <span class="swatch-card">
+                      <span class="swatch-dot" style="background: #1B1B24;"></span>
+                      <span>Obsidian Void</span>
+                    </span>
+                  </label>
+
+                  <label class="swatch-option">
+                    <input type="radio" name="finish" value="Raw Titanium" data-theme="titanium">
+                    <span class="swatch-card">
+                      <span class="swatch-dot" style="background: #8E929E;"></span>
+                      <span>Raw Titanium</span>
+                    </span>
+                  </label>
+
+                  <label class="swatch-option">
+                    <input type="radio" name="finish" value="Nebula Violet" data-theme="violet">
+                    <span class="swatch-card">
+                      <span class="swatch-dot" style="background: #836BFF;"></span>
+                      <span>Nebula Violet</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="config-group">
+                <legend>UFS 4.0 Storage</legend>
+                <div class="tier-grid">
+                  <label class="tier-option">
+                    <input type="radio" name="storage" value="256GB" data-price="$899" checked>
+                    <span class="tier-card">
+                      <strong>256GB</strong>
+                      <span class="mono">$899</span>
+                    </span>
+                  </label>
+
+                  <label class="tier-option">
+                    <input type="radio" name="storage" value="512GB" data-price="$999">
+                    <span class="tier-card">
+                      <strong>512GB</strong>
+                      <span class="mono">$999</span>
+                    </span>
+                  </label>
+
+                  <label class="tier-option">
+                    <input type="radio" name="storage" value="1TB" data-price="$1,149">
+                    <span class="tier-card">
+                      <strong>1TB</strong>
+                      <span class="mono">$1,149</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="config-summary" aria-live="polite">
+                <div class="summary-row">
+                  <span>Configuration</span>
+                  <strong id="summary-config">Obsidian Void · 256GB</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Device Mass</span>
+                  <strong class="mono" data-oz="4.29 oz" data-g="121.6 g">4.29 oz</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Estimated Batch</span>
+                  <strong class="mono">Batch 01 · Q3 2026</strong>
+                </div>
+                <div class="summary-row summary-total">
+                  <span>Demo Price</span>
+                  <strong class="mono" id="summary-price">$899</strong>
+                </div>
+                <div class="summary-foot">
+                  <span class="demo-badge">Demo Pre-Order · No Payment Charged</span>
+                  <button type="button" id="view-saved-btn" class="saved-btn" hidden>View Saved Reservation</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Accessible Demo Pre-Order Form -->
+            <div class="form-column">
+              <form id="preorder-form" class="preorder-form" novalidate>
+                <div class="field">
+                  <label for="buyer-name">Full Name</label>
+                  <span id="name-hint" class="field-hint">Enter at least 2 characters for your reservation pass</span>
+                  <input
+                    type="text"
+                    id="buyer-name"
+                    name="buyerName"
+                    required
+                    minlength="2"
+                    autocomplete="name"
+                    placeholder="Mahima Wijesinghe"
+                    aria-describedby="name-hint"
+                    data-error="name-error"
+                  >
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter your full name (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="buyer-email">Email Address</label>
+                  <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                  <input
+                    type="email"
+                    id="buyer-email"
+                    name="buyerEmail"
+                    required
+                    autocomplete="email"
+                    placeholder="mahima@example.com"
+                    aria-describedby="email-hint"
+                    data-error="email-error"
+                  >
+                  <div id="email-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Enter an email address in the format you@example.com.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="buyer-region">Shipping Region</label>
+                  <span id="region-hint" class="field-hint">Select your launch allocation region</span>
+                  <select
+                    id="buyer-region"
+                    name="buyerRegion"
+                    required
+                    autocomplete="country-name"
+                    aria-describedby="region-hint"
+                    data-error="region-error"
+                  >
+                    <option value="">Choose a region...</option>
+                    <option value="North America">North America</option>
+                    <option value="Europe & UK">Europe &amp; UK</option>
+                    <option value="Asia-Pacific">Asia-Pacific</option>
+                    <option value="Middle East & Africa">Middle East &amp; Africa</option>
+                    <option value="Latin America">Latin America</option>
+                  </select>
+                  <div id="region-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please select a shipping region.
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit">
+                  <span class="btn-label">Reserve My MAz 4.29oz</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Minimalist Aura Footer -->
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-contact">
+          <p class="footer-tagline">Engineered around minimal mass. Built for effortless everyday carry.</p>
+          <a href="mailto:hello@maz-devices.com" class="footer-email">hello@maz-devices.com</a>
+        </div>
+
+        <div class="footer-controls">
+          <button type="button" id="motion-toggle" class="btn-ghost">Pause Motion</button>
+          <a href="#hero" class="btn-ghost">Back to Top</a>
+        </div>
+      </div>
+
+      <div class="footer-socials" aria-label="Social links">
+        <a href="#preorder" class="social-link" data-hover-text="Instagram">Instagram</a>
+        <a href="#preorder" class="social-link" data-hover-text="X / Twitter">X / Twitter</a>
+        <a href="#preorder" class="social-link" data-hover-text="YouTube">YouTube</a>
+        <a href="#preorder" class="social-link" data-hover-text="GitHub">GitHub</a>
+      </div>
+
+      <div class="footer-wordmark anim-reveal" data-anim="blur" aria-hidden="true">MAz</div>
+
+      <div class="footer-base">
+        <p>© 2026 MAz Technologies · Demo Launch Showcase</p>
+        <div class="footer-anchors">
+          <a href="#specs">Specs</a>
+          <a href="#tech">Tech Stack</a>
+          <a href="#about">About MAz</a>
+          <a href="#preorder">Pre-Order</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. Native Top-Layer Confirmation Modal (<dialog>) -->
+  <dialog id="order-modal" class="order-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-orbit modal-orbit-1" aria-hidden="true"></div>
+    <div class="modal-orbit modal-orbit-2" aria-hidden="true"></div>
+
+    <div class="iridescent-border modal-border">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="modal-close-x" aria-label="Close confirmation dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <span class="eyebrow-pill eyebrow-accent mono">DEMO RESERVATION PASS</span>
+        <h1 id="modal-title" class="modal-heading">Reservation Confirmed</h1>
+        <p class="modal-lead">Your demo Batch 01 allocation for MAz 4.29oz has been locked in locally.</p>
+
+        <dl class="modal-details">
+          <div><dt>Pass ID</dt><dd id="modal-id" class="mono">MAZ-429-0001</dd></div>
+          <div><dt>Device</dt><dd id="modal-device">MAz 4.29oz · Obsidian Void · 256GB</dd></div>
+          <div><dt>Mass</dt><dd class="mono" data-oz="4.29 oz" data-g="121.6 g">4.29 oz</dd></div>
+          <div><dt>Reserved For</dt><dd id="modal-recipient">Mahima Wijesinghe (mahima@example.com)</dd></div>
+          <div><dt>Region</dt><dd id="modal-region">North America</dd></div>
+          <div><dt>Demo Total</dt><dd id="modal-price" class="mono">$899</dd></div>
+        </dl>
+
+        <form method="dialog" class="modal-actions">
+          <button value="close" autofocus class="btn-primary modal-done">
+            <span class="btn-label">Done</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
